@@ -6,6 +6,16 @@ const menuItems = [
   { id: 5, name: "Blueberry Muffin", category: "Pastry", price: 110, inStock: true }
 ];
 
+// Challenge Task 4: Mini report with console.table and a computed column
+const menuReport = menuItems.map((item) => ({
+  Name: item.name,
+  Category: item.category,
+  Price: `₱${item.price}`,
+  "Price w/ 12% VAT": `₱${(item.price * 1.12).toFixed(2)}`, // Computed column
+  Availability: item.inStock ? "In Stock" : "Sold Out"
+}));
+
+console.table(menuReport);
 // Question 1 (map): What are the names and formatted prices of all items on the menu?
 const menuDisplay = menuItems.map((item) => `${item.name} - ₱${item.price}`);
 console.log("1. Menu List:", menuDisplay);
